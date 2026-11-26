@@ -32,6 +32,8 @@ What this shows, and what it does not:
   the only evaluation set, and choosing epochs on it overstates generalisation. The
   1-epoch/hard-negative setup was fixed before running; the other rows are ablations.
 
+**Model:** [Alialrikabi313/multilingual-minilm-arabic-retrieval](https://huggingface.co/Alialrikabi313/multilingual-minilm-arabic-retrieval) (the 1-epoch, hard-negative model above; verified to load from the Hub with embeddings identical to the evaluated local copy).
+
 ## Pipeline
 
 ```
@@ -66,7 +68,6 @@ models on a laptop RTX 5090; roughly 50 min for bge-m3). On CPU, 20k passages to
 
 ## Not done
 
-- Model not published on Hugging Face yet.
 - Single seed; no variance across training runs.
 - Arabic only, Wikipedia-domain only.
 
