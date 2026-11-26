@@ -50,8 +50,8 @@ Paired over the same 2,896 queries (paired bootstrap, 95%); full tables in [resu
 | MIRACL, all | 5,267 | 0.402 | — |
 | MIRACL + Mr.TyDi-ar | 13,623 | 0.508 | **+0.106** (+0.098 – +0.114) |
 
-- **Seed noise is small relative to the effect** (sd 0.009 vs +0.25), and the run-to-run spread is about as large as the hard-vs-random
-  difference — so that comparison is a tie, not a ranking. Ablation rows other than the three seed runs are single-seed.
+- **Seed noise is small relative to the effect** (sd 0.009 vs +0.25), and the hard-vs-random gap (0.004) is smaller than the seed sd (0.009)
+  — so that comparison is a tie, not a ranking. Ablation rows other than the three seed runs are single-seed.
 - **More data kept helping across the range tested**: each ~2–2.6× in training size added +0.08 to +0.11 nDCG@10, with no sign of saturation yet.
 - **The Mr.TyDi step mixes two things**: more data *and* a different source. I did not run MIRACL + a Mr.TyDi
   subset sized to 5,267, so the two effects are not separated.
