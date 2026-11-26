@@ -1,0 +1,22 @@
+{
+ "model": "D:/projects/arabic-retrieval-finetune-data/models/minilm-miracl-ar",
+ "split": "dev",
+ "queries": 2896,
+ "passages": 2061414,
+ "ndcg@10": 0.40220687403878774,
+ "ndcg@10_ci": [
+  0.388437493311175,
+  0.41620540387460053
+ ],
+ "recall@100": 0.7328374386126458,
+ "recall@100_ci": [
+  0.7189924320902393,
+  0.7467001864914935
+ ],
+ "max_seq_len": 256,
+ "fp16": true,
+ "device": "cuda",
+ "encode_seconds": 431,
+ "smoke": false,
+ "date": "2026-11-26"
+}

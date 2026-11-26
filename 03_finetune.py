@@ -6,6 +6,7 @@
 لا يُستخدم dev في التدريب إطلاقاً؛ التقييم في 02_eval_miracl.py على dev فقط.
 """
 
+import argparse
 import random
 import sys
 from pathlib import Path
@@ -25,7 +26,8 @@ from config import (
 from metrics import read_corpus, read_qrels, read_topics
 
 
-def build_triplets(raw_dir: Path = RAW_DIR, shards: list[str] = CORPUS_SHARDS) -> list[dict[str, str]]:
+def build_triplets(raw_dir: Path = RAW_DIR, shards: list[str] = CORPUS_SHARDS,
+                   negatives: str = "hard") -> list[dict[str, str]]:
     topics = read_topics(raw_dir / "miracl-v1.0-ar/topics/topics.miracl-v1.0-ar-train.tsv")
     qrels = read_qrels(raw_dir / "miracl-v1.0-ar/qrels/qrels.miracl-v1.0-ar-train.tsv")
     dev_q = read_topics(raw_dir / "miracl-v1.0-ar/topics/topics.miracl-v1.0-ar-dev.tsv")
@@ -42,10 +44,16 @@ def build_triplets(raw_dir: Path = RAW_DIR, shards: list[str] = CORPUS_SHARDS) -
     print(f"← {len(text)} مقطع لازم من {len(need)}")
 
     rng = random.Random(TRAIN_SEED)
+    pool = sorted(text)
     rows = []
     for qid, rels in qrels.items():
         pos = [d for d, r in rels.items() if r > 0 and d in text]
-        neg = [d for d, r in rels.items() if r == 0 and d in text]
+        if negatives == "hard":
+            neg = [d for d, r in rels.items() if r == 0 and d in text]
+        else:
+            # خط مقارنة للاستئصال: سلبيات عشوائية من مقاطع التدريب (قد يصدف أن يكون أحدها صالحاً؛ احتمال ضئيل)
+            neg = rng.sample(pool, 8)
+            neg = [d for d in neg if rels.get(d, 0) == 0]
         if not pos or not neg:
             continue
         for p in pos:
@@ -56,7 +64,13 @@ def build_triplets(raw_dir: Path = RAW_DIR, shards: list[str] = CORPUS_SHARDS) -
 
 
 def main() -> None:
-    rows = build_triplets()
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--epochs", type=int, default=EPOCHS)
+    ap.add_argument("--negatives", choices=["hard", "random"], default="hard")
+    ap.add_argument("--out", type=Path, default=FINETUNED_DIR)
+    args = ap.parse_args()
+
+    rows = build_triplets(negatives=args.negatives)
     if not rows:
         sys.exit("لا توجد ثلاثيات: شغّل 01_download_data.py أولاً")
     print(f"✓ {len(rows)} ثلاثية تدريب")
@@ -74,8 +88,8 @@ def main() -> None:
     model = SentenceTransformer(BASE_MODEL)
     model.max_seq_length = MAX_SEQ_LEN
     args = SentenceTransformerTrainingArguments(
-        output_dir=str(FINETUNED_DIR / "checkpoints"),
-        num_train_epochs=EPOCHS,
+        output_dir=str(args.out / "checkpoints"),
+        num_train_epochs=args.epochs,
         per_device_train_batch_size=TRAIN_BATCH,
         learning_rate=LEARNING_RATE,
         warmup_steps=0.1,
@@ -92,9 +106,9 @@ def main() -> None:
         loss=losses.MultipleNegativesRankingLoss(model),
     )
     trainer.train()
-    FINETUNED_DIR.mkdir(parents=True, exist_ok=True)
-    model.save(str(FINETUNED_DIR))
-    print(f"✓ حُفظ النموذج ← {FINETUNED_DIR}")
+    args.out.mkdir(parents=True, exist_ok=True)
+    model.save(str(args.out))
+    print(f"✓ حُفظ النموذج ← {args.out}")
 
 
 if __name__ == "__main__":
