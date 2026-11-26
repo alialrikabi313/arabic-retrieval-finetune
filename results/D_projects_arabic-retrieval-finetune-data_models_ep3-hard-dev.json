@@ -1,0 +1,22 @@
+{
+ "model": "D:/projects/arabic-retrieval-finetune-data/models/ep3-hard",
+ "split": "dev",
+ "queries": 2896,
+ "passages": 2061414,
+ "ndcg@10": 0.45880653715561726,
+ "ndcg@10_ci": [
+  0.44545973804797623,
+  0.4721900702623728
+ ],
+ "recall@100": 0.7910304579935105,
+ "recall@100_ci": [
+  0.7781854555818645,
+  0.8038974187165657
+ ],
+ "max_seq_len": 256,
+ "fp16": true,
+ "device": "cuda",
+ "encode_seconds": 447,
+ "smoke": false,
+ "date": "2026-11-26"
+}

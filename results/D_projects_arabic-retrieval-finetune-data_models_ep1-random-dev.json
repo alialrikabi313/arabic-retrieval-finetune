@@ -1,0 +1,22 @@
+{
+ "model": "D:/projects/arabic-retrieval-finetune-data/models/ep1-random",
+ "split": "dev",
+ "queries": 2896,
+ "passages": 2061414,
+ "ndcg@10": 0.405834361303392,
+ "ndcg@10_ci": [
+  0.3924445929898935,
+  0.4195160122222477
+ ],
+ "recall@100": 0.7497806224239236,
+ "recall@100_ci": [
+  0.7362775592223537,
+  0.7632650330505132
+ ],
+ "max_seq_len": 256,
+ "fp16": true,
+ "device": "cuda",
+ "encode_seconds": 444,
+ "smoke": false,
+ "date": "2026-11-26"
+}
