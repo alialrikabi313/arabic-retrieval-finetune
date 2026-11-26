@@ -37,3 +37,14 @@ ENCODE_BATCH = 256
 
 EVAL_DEPTH = 100  # عمق البحث: يكفي لـ nDCG@10 و Recall@100
 SEARCH_CHUNK = 500_000  # مقاطع تُقارَن دفعة واحدة على الـGPU كي لا تتجاوز الذاكرة
+
+# ── التدريب ──
+BASE_MODEL = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+FINETUNED_DIR = DATA_DIR / "models" / "minilm-miracl-ar"
+# سلبيات صعبة: أحكام صلة 0 الصريحة في MIRACL (مقاطع استرجعها BM25 وحكم المقيّمون بعدم صلتها)؛
+# أصعب من العشوائية وبلا خطر «سلبي كاذب» لأنها مُحكَّمة بشرياً
+HARD_NEG_PER_QUERY = 1
+EPOCHS = 1  # فوق 1 يرتفع خطر التحفّظ على بيانات صغيرة (6 آلاف زوج)؛ يُرفع فقط إن دلّ منحنى التطوير
+TRAIN_BATCH = 64  # MNRL: السلبيات داخل الدفعة تزيد مع حجمها فيتحسن الإشارة
+LEARNING_RATE = 2e-5
+TRAIN_SEED = 0
