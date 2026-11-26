@@ -8,6 +8,7 @@
 
 import random
 import sys
+from pathlib import Path
 
 from config import (
     BASE_MODEL,
@@ -24,10 +25,10 @@ from config import (
 from metrics import read_corpus, read_qrels, read_topics
 
 
-def build_triplets() -> list[dict[str, str]]:
-    topics = read_topics(RAW_DIR / "miracl-v1.0-ar/topics/topics.miracl-v1.0-ar-train.tsv")
-    qrels = read_qrels(RAW_DIR / "miracl-v1.0-ar/qrels/qrels.miracl-v1.0-ar-train.tsv")
-    dev_q = read_topics(RAW_DIR / "miracl-v1.0-ar/topics/topics.miracl-v1.0-ar-dev.tsv")
+def build_triplets(raw_dir: Path = RAW_DIR, shards: list[str] = CORPUS_SHARDS) -> list[dict[str, str]]:
+    topics = read_topics(raw_dir / "miracl-v1.0-ar/topics/topics.miracl-v1.0-ar-train.tsv")
+    qrels = read_qrels(raw_dir / "miracl-v1.0-ar/qrels/qrels.miracl-v1.0-ar-train.tsv")
+    dev_q = read_topics(raw_dir / "miracl-v1.0-ar/topics/topics.miracl-v1.0-ar-dev.tsv")
     # تسرّب الاستعلامات بين train و dev يفسد القياس؛ نتحقق بدل الافتراض
     leaked = set(topics.values()) & set(dev_q.values())
     if leaked:
@@ -35,7 +36,7 @@ def build_triplets() -> list[dict[str, str]]:
 
     need = {d for r in qrels.values() for d in r}
     text: dict[str, str] = {}
-    for docid, title, body in read_corpus([RAW_DIR / s for s in CORPUS_SHARDS]):
+    for docid, title, body in read_corpus([raw_dir / s for s in shards]):
         if docid in need:
             text[docid] = f"{title} {body}"
     print(f"← {len(text)} مقطع لازم من {len(need)}")

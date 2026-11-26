@@ -1,0 +1,22 @@
+{
+ "model": "intfloat/multilingual-e5-small",
+ "split": "dev",
+ "queries": 2896,
+ "passages": 2061414,
+ "ndcg@10": 0.7244062694803654,
+ "ndcg@10_ci": [
+  0.7121887872675211,
+  0.736103923254425
+ ],
+ "recall@100": 0.9651144435674822,
+ "recall@100_ci": [
+  0.9597781970753312,
+  0.9707298517933877
+ ],
+ "max_seq_len": 256,
+ "fp16": true,
+ "device": "cuda",
+ "encode_seconds": 643,
+ "smoke": false,
+ "date": "2026-11-26"
+}

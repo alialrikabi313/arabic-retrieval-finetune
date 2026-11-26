@@ -1,0 +1,22 @@
+{
+ "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+ "split": "dev",
+ "queries": 2896,
+ "passages": 2061414,
+ "ndcg@10": 0.14518039173982644,
+ "ndcg@10_ci": [
+  0.13501457145061976,
+  0.15552607063003265
+ ],
+ "recall@100": 0.37066753266684205,
+ "recall@100_ci": [
+  0.35385262513154425,
+  0.38617931547619044
+ ],
+ "max_seq_len": 256,
+ "fp16": true,
+ "device": "cuda",
+ "encode_seconds": 629,
+ "smoke": false,
+ "date": "2026-11-26"
+}
