@@ -1,0 +1,7 @@
+{
+ "seed": 1,
+ "epochs": 1,
+ "negatives": "hard",
+ "miracl_triplets": 5267,
+ "triplets": 5267
+}

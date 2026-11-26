@@ -1,0 +1,22 @@
+{
+ "model": "D:/projects/arabic-retrieval-finetune-data/models/n1000-ep1-hard",
+ "split": "dev",
+ "queries": 2896,
+ "passages": 2061414,
+ "ndcg@10": 0.21704055841541592,
+ "ndcg@10_ci": [
+  0.205089731013627,
+  0.22917346145590523
+ ],
+ "recall@100": 0.5185002027975094,
+ "recall@100_ci": [
+  0.501535680714505,
+  0.5360426601004122
+ ],
+ "max_seq_len": 256,
+ "fp16": true,
+ "device": "cuda",
+ "encode_seconds": 439,
+ "smoke": false,
+ "date": "2026-11-26"
+}

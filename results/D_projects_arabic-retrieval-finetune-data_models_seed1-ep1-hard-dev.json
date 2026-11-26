@@ -1,0 +1,22 @@
+{
+ "model": "D:/projects/arabic-retrieval-finetune-data/models/seed1-ep1-hard",
+ "split": "dev",
+ "queries": 2896,
+ "passages": 2061414,
+ "ndcg@10": 0.38518799563399014,
+ "ndcg@10_ci": [
+  0.37177857698041195,
+  0.39913997002516377
+ ],
+ "recall@100": 0.7242551302288871,
+ "recall@100_ci": [
+  0.7100039600324476,
+  0.7381765660626589
+ ],
+ "max_seq_len": 256,
+ "fp16": true,
+ "device": "cuda",
+ "encode_seconds": 485,
+ "smoke": false,
+ "date": "2026-11-26"
+}

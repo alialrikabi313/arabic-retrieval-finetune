@@ -1,0 +1,16 @@
+{
+ "seed": 0,
+ "epochs": 1,
+ "negatives": "hard",
+ "miracl_triplets": 5267,
+ "mrtydi": {
+  "mrtydi_queries": 12377,
+  "removed_dev_overlap": 94,
+  "removed_miracl_train_overlap": 3545,
+  "kept_queries": 8738,
+  "removed_dev_passage_overlap": 378,
+  "skipped_no_negative": 4,
+  "triplets": 8356
+ },
+ "triplets": 13623
+}

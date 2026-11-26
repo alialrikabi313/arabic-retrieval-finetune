@@ -1,0 +1,22 @@
+{
+ "model": "D:/projects/arabic-retrieval-finetune-data/models/miracl-mrtydi-ep1-hard",
+ "split": "dev",
+ "queries": 2896,
+ "passages": 2061414,
+ "ndcg@10": 0.5078628265413397,
+ "ndcg@10_ci": [
+  0.49414288216475954,
+  0.5218727805538022
+ ],
+ "recall@100": 0.82018451832851,
+ "recall@100_ci": [
+  0.8079891016892484,
+  0.8318014071132596
+ ],
+ "max_seq_len": 256,
+ "fp16": true,
+ "device": "cuda",
+ "encode_seconds": 439,
+ "smoke": false,
+ "date": "2026-11-26"
+}

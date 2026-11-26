@@ -50,3 +50,29 @@ def test_train_dev_query_overlap_aborts(tmp_path):
     with pytest.raises(SystemExit) as e:
         ft.build_triplets(tmp_path, ["docs.jsonl.gz"])
     assert "train" in str(e.value)
+
+
+def test_mrtydi_filter_removes_dev_and_miracl_train_queries_and_dev_passages(tmp_path):
+    # حالات فعلية: «ما هي المسألة الشرقية ؟» أول استعلام في train لدى MIRACL و Mr.TyDi معاً،
+    # وسؤال الأرق هو أول استعلام في MIRACL dev
+    base = tmp_path / "miracl-v1.0-ar" / "topics"
+    base.mkdir(parents=True)
+    (base / "topics.miracl-v1.0-ar-dev.tsv").write_text("9\tهل عدم القيام بجهد جسماني ممكن ان يسبب الأرق؟\n", encoding="utf-8")
+    (base / "topics.miracl-v1.0-ar-train.tsv").write_text("7\tما هي المسألة الشرقية ؟\n", encoding="utf-8")
+
+    def item(q, pos_text):
+        return {"query_id": q, "query": q,
+                "positive_passages": [{"docid": "p", "title": "ت", "text": pos_text}],
+                "negative_passages": [{"docid": "n", "title": "س", "text": "نص سلبي"}]}
+
+    items = [
+        item("ما هي المسألة الشرقية؟", "نص أ"),                                  # مكرر مع MIRACL train
+        item("هل عدم القيام بجهد جسماني ممكن ان يسبب الأرق ؟", "نص ب"),            # مكرر مع dev
+        item("من هو عمر المختار؟", "نص مطابق لمقطع dev"),                          # استعلام جديد، مقطعه من dev
+        item("ما هو خزان النفط؟", "نص سليم"),                                      # يبقى
+    ]
+    (tmp_path / "train.jsonl.gz").write_bytes(gzip.compress("\n".join(json.dumps(i, ensure_ascii=False) for i in items).encode()))
+    rows, stats = ft.build_mrtydi_triplets(tmp_path, dev_texts={"ت نص مطابق لمقطع dev"}, train_file="train.jsonl.gz")
+    assert stats["removed_dev_overlap"] == 1 and stats["removed_miracl_train_overlap"] == 1
+    assert stats["removed_dev_passage_overlap"] == 1
+    assert [r["anchor"] for r in rows] == ["ما هو خزان النفط؟"]

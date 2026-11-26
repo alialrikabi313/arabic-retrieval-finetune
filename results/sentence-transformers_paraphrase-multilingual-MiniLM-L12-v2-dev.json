@@ -16,7 +16,7 @@
  "max_seq_len": 256,
  "fp16": true,
  "device": "cuda",
- "encode_seconds": 629,
+ "encode_seconds": 14,
  "smoke": false,
  "date": "2026-11-26"
 }
