@@ -38,6 +38,10 @@ ENCODE_BATCH = 256
 EVAL_DEPTH = 100  # عمق البحث: يكفي لـ nDCG@10 و Recall@100
 SEARCH_CHUNK = 500_000  # مقاطع تُقارَن دفعة واحدة على الـGPU كي لا تتجاوز الذاكرة
 
+# Mr.TyDi-ar (Apache-2.0): استعلامات TyDi QA العربية مع موجبات وسلبيات BM25 مضمَّنة النص
+MRTYDI_REPO = "castorini/mr-tydi"
+MRTYDI_TRAIN_FILE = "mrtydi-v1.1-arabic/train.jsonl.gz"
+
 # ── التدريب ──
 BASE_MODEL = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
 FINETUNED_DIR = DATA_DIR / "models" / "minilm-miracl-ar"

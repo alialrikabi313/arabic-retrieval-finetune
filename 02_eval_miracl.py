@@ -158,6 +158,9 @@ def main() -> None:
     }
     RESULTS_DIR.mkdir(exist_ok=True)
     out = RESULTS_DIR / (safe_name(args.model) + ("-smoke" if smoke else "") + f"-{args.split}.json")
+    # القيم لكل استعلام تتيح مقارنة مقترنة بين النماذج (الفرق على نفس الأسئلة) في 05_paired.py
+    out.with_suffix(".perquery.json").write_text(
+        json.dumps({"qids": qids, "ndcg@10": ndcgs.tolist(), "recall@100": recalls.tolist()}), encoding="utf-8")
     out.write_text(json.dumps(result, indent=1, ensure_ascii=False), encoding="utf-8")
     print(json.dumps(result, ensure_ascii=False))
 

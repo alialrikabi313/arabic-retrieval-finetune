@@ -7,7 +7,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from metrics import ndcg_at_k, read_qrels, read_topics, recall_at_k
+import numpy as np
+
+from metrics import ndcg_at_k, paired_bootstrap, read_qrels, read_topics, recall_at_k
 
 
 def test_ndcg_single_relevant_at_rank_one_is_one():
@@ -47,3 +49,16 @@ def test_qrels_and_topics_parse_miracl_format(tmp_path):
     topics.write_text("5\tما هي المسألة الشرقية ؟\n", encoding="utf-8")
     assert read_qrels(qrels) == {"5": {"7#1": 1, "9#2": 0}}
     assert read_topics(topics) == {"5": "ما هي المسألة الشرقية ؟"}
+
+
+def test_paired_bootstrap_constant_gain_has_zero_width_interval():
+    # كل استعلام يكسب 0.1 بالضبط: الفرق 0.1 والفترة منطبقة عليه (لا تباين)
+    a = np.array([0.5, 0.2, 0.9, 0.1])
+    r = paired_bootstrap(a + 0.1, a)
+    assert abs(r["diff"] - 0.1) < 1e-12 and abs(r["lo"] - 0.1) < 1e-12 and abs(r["hi"] - 0.1) < 1e-12
+
+
+def test_paired_bootstrap_noise_around_zero_covers_zero():
+    d = np.array([0.3, -0.3] * 50)
+    r = paired_bootstrap(d, np.zeros(100))
+    assert r["lo"] < 0 < r["hi"]

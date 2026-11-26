@@ -15,6 +15,11 @@ _LABELS = {
     "minilm-miracl-ar": ("MiniLM + ضبط: حقبة 1، سلبيات صعبة (الإعداد المُعلَن مسبقاً)", 1),
     "ep1-random": ("MiniLM + ضبط: حقبة 1، سلبيات عشوائية (استئصال)", 2),
     "ep3-hard": ("MiniLM + ضبط: 3 حقب، سلبيات صعبة (استئصال)", 3),
+    "seed1-ep1-hard": ("MiniLM + ضبط: حقبة 1، سلبيات صعبة، بذرة 1", 1.1),
+    "seed2-ep1-hard": ("MiniLM + ضبط: حقبة 1، سلبيات صعبة، بذرة 2", 1.2),
+    "n1000-ep1-hard": ("MiniLM + ضبط: 1000 ثلاثية MIRACL فقط", 1.3),
+    "n2500-ep1-hard": ("MiniLM + ضبط: 2500 ثلاثية MIRACL فقط", 1.4),
+    "miracl-mrtydi-ep1-hard": ("MiniLM + ضبط: MIRACL + Mr.TyDi (بعد حارس التسرّب)", 1.5),
     "intfloat/multilingual-e5-small": ("multilingual-e5-small (مرجع)", 4),
     "BAAI/bge-m3": ("bge-m3 (مرجع)", 5),
 }

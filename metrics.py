@@ -6,6 +6,8 @@ import json
 import math
 from pathlib import Path
 
+import numpy as np
+
 
 def read_topics(path: Path) -> dict[str, str]:
     topics = {}
@@ -46,3 +48,11 @@ def ndcg_at_k(ranked: list[str], rels: dict[str, int], k: int = 10) -> float:
 def recall_at_k(ranked: list[str], rels: dict[str, int], k: int = 100) -> float:
     relevant = {d for d, r in rels.items() if r > 0}
     return len(relevant & set(ranked[:k])) / len(relevant) if relevant else 0.0
+
+
+def paired_bootstrap(a: np.ndarray, b: np.ndarray, rounds: int = 2000, seed: int = 0) -> dict[str, float]:
+    """فرق المتوسطات a − b على نفس الاستعلامات مع فترة ثقة 95% بإعادة سحب الأزواج (الاقتران يلغي صعوبة السؤال)."""
+    d = np.asarray(a, dtype=float) - np.asarray(b, dtype=float)
+    pick = np.random.default_rng(seed).integers(0, len(d), size=(rounds, len(d)))
+    boot = d[pick].mean(axis=1)
+    return {"diff": float(d.mean()), "lo": float(np.percentile(boot, 2.5)), "hi": float(np.percentile(boot, 97.5))}
