@@ -68,9 +68,9 @@ def main() -> None:
     ap.add_argument("--epochs", type=int, default=EPOCHS)
     ap.add_argument("--negatives", choices=["hard", "random"], default="hard")
     ap.add_argument("--out", type=Path, default=FINETUNED_DIR)
-    args = ap.parse_args()
+    cli = ap.parse_args()
 
-    rows = build_triplets(negatives=args.negatives)
+    rows = build_triplets(negatives=cli.negatives)
     if not rows:
         sys.exit("لا توجد ثلاثيات: شغّل 01_download_data.py أولاً")
     print(f"✓ {len(rows)} ثلاثية تدريب")
@@ -88,8 +88,8 @@ def main() -> None:
     model = SentenceTransformer(BASE_MODEL)
     model.max_seq_length = MAX_SEQ_LEN
     args = SentenceTransformerTrainingArguments(
-        output_dir=str(args.out / "checkpoints"),
-        num_train_epochs=args.epochs,
+        output_dir=str(cli.out / "checkpoints"),
+        num_train_epochs=cli.epochs,
         per_device_train_batch_size=TRAIN_BATCH,
         learning_rate=LEARNING_RATE,
         warmup_steps=0.1,
@@ -106,9 +106,9 @@ def main() -> None:
         loss=losses.MultipleNegativesRankingLoss(model),
     )
     trainer.train()
-    args.out.mkdir(parents=True, exist_ok=True)
-    model.save(str(args.out))
-    print(f"✓ حُفظ النموذج ← {args.out}")
+    cli.out.mkdir(parents=True, exist_ok=True)
+    model.save(str(cli.out))
+    print(f"✓ حُفظ النموذج ← {cli.out}")
 
 
 if __name__ == "__main__":
