@@ -97,6 +97,10 @@ models on a laptop RTX 5090; roughly 50 min for bge-m3). On CPU, 20k passages to
 - Tests (`pytest tests`) cover the metrics against hand-computed values and the triplet rules.
 - Decisions and rejected alternatives: [decisions.md](decisions.md).
 
+## Precision check on the evaluation itself
+
+The full-corpus eval stores embeddings in fp16 and multiplies in fp16, so ties between scores are possible (4.4% of adjacent top-10 pairs tie). Re-scoring the fine-tuned model with an fp32 matmul over the same cached embeddings gives nDCG@10 0.4018 vs 0.4022 (difference −0.0005, 95% CI −0.0009 to −0.0001): negligible next to the effects reported above. One model, one seed; not repeated for the other rows.
+
 ## Not done
 
 - Variance is measured for the pre-declared setup only (3 seeds); ablation and Mr.TyDi rows are single-seed.
